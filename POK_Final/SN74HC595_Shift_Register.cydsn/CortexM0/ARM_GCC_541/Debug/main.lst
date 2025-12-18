@@ -1,0 +1,1966 @@
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 1
+
+
+   1              		.syntax unified
+   2              		.cpu cortex-m0
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 0
+  12              		.eabi_attribute 18, 4
+  13              		.thumb
+  14              		.syntax unified
+  15              		.file	"main.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.section	.text.shift_out,"ax",%progbits
+  20              		.align	2
+  21              		.code	16
+  22              		.thumb_func
+  23              		.type	shift_out, %function
+  24              	shift_out:
+  25              	.LFB38:
+  26              		.file 1 "main.c"
+   1:main.c        **** /* ========================================
+   2:main.c        ****  *
+   3:main.c        ****  * Copyright YOUR COMPANY, THE YEAR
+   4:main.c        ****  * All Rights Reserved
+   5:main.c        ****  * UNPUBLISHED, LICENSED SOFTWARE.
+   6:main.c        ****  *
+   7:main.c        ****  * CONFIDENTIAL AND PROPRIETARY INFORMATION
+   8:main.c        ****  * WHICH IS THE PROPERTY OF your company.
+   9:main.c        ****  *
+  10:main.c        ****  * ========================================
+  11:main.c        **** */
+  12:main.c        **** 
+  13:main.c        **** 
+  14:main.c        **** 
+  15:main.c        **** #include "project.h"
+  16:main.c        **** #include <stdio.h>
+  17:main.c        **** 
+  18:main.c        **** static inline void pulse_SRCLK(void)
+  19:main.c        **** {
+  20:main.c        ****     SRCLK_Write(1);
+  21:main.c        ****     CyDelayUs(1);
+  22:main.c        ****     SRCLK_Write(0);
+  23:main.c        ****     CyDelayUs(1);
+  24:main.c        **** }
+  25:main.c        **** 
+  26:main.c        **** static inline void pulse_RCLK(void)
+  27:main.c        **** {
+  28:main.c        ****     RCLK_Write(1);
+  29:main.c        ****     CyDelayUs(1);
+  30:main.c        ****     RCLK_Write(0);
+  31:main.c        ****     CyDelayUs(1);
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 2
+
+
+  32:main.c        **** }
+  33:main.c        **** 
+  34:main.c        **** #define MSB_FIRST 1
+  35:main.c        **** 
+  36:main.c        **** static void shift_out(uint8_t data)
+  37:main.c        **** {
+  27              		.loc 1 37 0
+  28              		.cfi_startproc
+  29              		@ args = 0, pretend = 0, frame = 0
+  30              		@ frame_needed = 0, uses_anonymous_args = 0
+  31              	.LVL0:
+  32 0000 70B5     		push	{r4, r5, r6, lr}
+  33              		.cfi_def_cfa_offset 16
+  34              		.cfi_offset 4, -16
+  35              		.cfi_offset 5, -12
+  36              		.cfi_offset 6, -8
+  37              		.cfi_offset 14, -4
+  38 0002 0500     		movs	r5, r0
+  39              	.LVL1:
+  40              	.LBB5:
+  38:main.c        **** #if MSB_FIRST
+  39:main.c        ****     for (int i = 7; i >= 0; --i)
+  41              		.loc 1 39 0
+  42 0004 0724     		movs	r4, #7
+  43 0006 15E0     		b	.L2
+  44              	.LVL2:
+  45              	.L3:
+  40:main.c        ****     {
+  41:main.c        ****         SER_Write((data >> i) & 1u);
+  46              		.loc 1 41 0 discriminator 3
+  47 0008 2B00     		movs	r3, r5
+  48 000a 2341     		asrs	r3, r3, r4
+  49 000c 0120     		movs	r0, #1
+  50 000e 1840     		ands	r0, r3
+  51 0010 FFF7FEFF 		bl	SER_Write
+  52              	.LVL3:
+  42:main.c        ****         CyDelayUs(1);
+  53              		.loc 1 42 0 discriminator 3
+  54 0014 0120     		movs	r0, #1
+  55 0016 FFF7FEFF 		bl	CyDelayUs
+  56              	.LVL4:
+  57              	.LBB6:
+  58              	.LBB7:
+  20:main.c        ****     CyDelayUs(1);
+  59              		.loc 1 20 0 discriminator 3
+  60 001a 0120     		movs	r0, #1
+  61 001c FFF7FEFF 		bl	SRCLK_Write
+  62              	.LVL5:
+  21:main.c        ****     SRCLK_Write(0);
+  63              		.loc 1 21 0 discriminator 3
+  64 0020 0120     		movs	r0, #1
+  65 0022 FFF7FEFF 		bl	CyDelayUs
+  66              	.LVL6:
+  22:main.c        ****     CyDelayUs(1);
+  67              		.loc 1 22 0 discriminator 3
+  68 0026 0020     		movs	r0, #0
+  69 0028 FFF7FEFF 		bl	SRCLK_Write
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 3
+
+
+  70              	.LVL7:
+  23:main.c        **** }
+  71              		.loc 1 23 0 discriminator 3
+  72 002c 0120     		movs	r0, #1
+  73 002e FFF7FEFF 		bl	CyDelayUs
+  74              	.LVL8:
+  75              	.LBE7:
+  76              	.LBE6:
+  39:main.c        ****     {
+  77              		.loc 1 39 0 discriminator 3
+  78 0032 013C     		subs	r4, r4, #1
+  79              	.LVL9:
+  80              	.L2:
+  39:main.c        ****     {
+  81              		.loc 1 39 0 is_stmt 0 discriminator 1
+  82 0034 002C     		cmp	r4, #0
+  83 0036 E7DA     		bge	.L3
+  84              	.LBE5:
+  43:main.c        ****         pulse_SRCLK();
+  44:main.c        ****     }
+  45:main.c        **** #else
+  46:main.c        ****     for (int i = 0; i < 8; ++i)
+  47:main.c        ****     {
+  48:main.c        ****         SER_Write((data >> i) & 1u);
+  49:main.c        ****         CyDelayUs(1);
+  50:main.c        ****         pulse_SRCLK();
+  51:main.c        ****     }
+  52:main.c        **** #endif
+  53:main.c        **** }
+  85              		.loc 1 53 0 is_stmt 1
+  86              		@ sp needed
+  87              	.LVL10:
+  88 0038 70BD     		pop	{r4, r5, r6, pc}
+  89              		.cfi_endproc
+  90              	.LFE38:
+  91              		.size	shift_out, .-shift_out
+  92 003a C046     		.section	.text.latch_out,"ax",%progbits
+  93              		.align	2
+  94              		.code	16
+  95              		.thumb_func
+  96              		.type	latch_out, %function
+  97              	latch_out:
+  98              	.LFB39:
+  54:main.c        **** 
+  55:main.c        **** static void latch_out(void)
+  56:main.c        **** {
+  99              		.loc 1 56 0
+ 100              		.cfi_startproc
+ 101              		@ args = 0, pretend = 0, frame = 0
+ 102              		@ frame_needed = 0, uses_anonymous_args = 0
+ 103 0000 10B5     		push	{r4, lr}
+ 104              		.cfi_def_cfa_offset 8
+ 105              		.cfi_offset 4, -8
+ 106              		.cfi_offset 14, -4
+ 107              	.LBB10:
+ 108              	.LBB11:
+  28:main.c        ****     CyDelayUs(1);
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 4
+
+
+ 109              		.loc 1 28 0
+ 110 0002 0120     		movs	r0, #1
+ 111 0004 FFF7FEFF 		bl	RCLK_Write
+ 112              	.LVL11:
+  29:main.c        ****     RCLK_Write(0);
+ 113              		.loc 1 29 0
+ 114 0008 0120     		movs	r0, #1
+ 115 000a FFF7FEFF 		bl	CyDelayUs
+ 116              	.LVL12:
+  30:main.c        ****     CyDelayUs(1);
+ 117              		.loc 1 30 0
+ 118 000e 0020     		movs	r0, #0
+ 119 0010 FFF7FEFF 		bl	RCLK_Write
+ 120              	.LVL13:
+  31:main.c        **** }
+ 121              		.loc 1 31 0
+ 122 0014 0120     		movs	r0, #1
+ 123 0016 FFF7FEFF 		bl	CyDelayUs
+ 124              	.LVL14:
+ 125              	.LBE11:
+ 126              	.LBE10:
+  57:main.c        ****     pulse_RCLK();
+  58:main.c        **** }
+ 127              		.loc 1 58 0
+ 128              		@ sp needed
+ 129 001a 10BD     		pop	{r4, pc}
+ 130              		.cfi_endproc
+ 131              	.LFE39:
+ 132              		.size	latch_out, .-latch_out
+ 133              		.section	.text.write_byte,"ax",%progbits
+ 134              		.align	2
+ 135              		.code	16
+ 136              		.thumb_func
+ 137              		.type	write_byte, %function
+ 138              	write_byte:
+ 139              	.LFB41:
+  59:main.c        **** 
+  60:main.c        **** static uint8_t read_q(void)
+  61:main.c        **** {
+  62:main.c        ****     uint8_t b = 0;
+  63:main.c        ****     b |= (Qa_Read() & 1u) << 0;
+  64:main.c        ****     b |= (Qb_Read() & 1u) << 1;
+  65:main.c        ****     b |= (Qc_Read() & 1u) << 2;
+  66:main.c        ****     b |= (Qd_Read() & 1u) << 3;
+  67:main.c        ****     b |= (Qe_Read() & 1u) << 4;
+  68:main.c        ****     b |= (Qf_Read() & 1u) << 5;
+  69:main.c        ****     b |= (Qg_Read() & 1u) << 6;
+  70:main.c        ****     b |= (Qh_Read() & 1u) << 7;
+  71:main.c        ****     return b;
+  72:main.c        **** }
+  73:main.c        **** 
+  74:main.c        **** static void write_byte(uint8_t data)
+  75:main.c        **** {
+ 140              		.loc 1 75 0
+ 141              		.cfi_startproc
+ 142              		@ args = 0, pretend = 0, frame = 0
+ 143              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 5
+
+
+ 144              	.LVL15:
+ 145 0000 10B5     		push	{r4, lr}
+ 146              		.cfi_def_cfa_offset 8
+ 147              		.cfi_offset 4, -8
+ 148              		.cfi_offset 14, -4
+  76:main.c        ****     shift_out(data);
+ 149              		.loc 1 76 0
+ 150 0002 FFF7FEFF 		bl	shift_out
+ 151              	.LVL16:
+  77:main.c        ****     latch_out();
+ 152              		.loc 1 77 0
+ 153 0006 FFF7FEFF 		bl	latch_out
+ 154              	.LVL17:
+  78:main.c        **** }
+ 155              		.loc 1 78 0
+ 156              		@ sp needed
+ 157 000a 10BD     		pop	{r4, pc}
+ 158              		.cfi_endproc
+ 159              	.LFE41:
+ 160              		.size	write_byte, .-write_byte
+ 161              		.section	.text.read_q,"ax",%progbits
+ 162              		.align	2
+ 163              		.code	16
+ 164              		.thumb_func
+ 165              		.type	read_q, %function
+ 166              	read_q:
+ 167              	.LFB40:
+  61:main.c        ****     uint8_t b = 0;
+ 168              		.loc 1 61 0
+ 169              		.cfi_startproc
+ 170              		@ args = 0, pretend = 0, frame = 0
+ 171              		@ frame_needed = 0, uses_anonymous_args = 0
+ 172 0000 70B5     		push	{r4, r5, r6, lr}
+ 173              		.cfi_def_cfa_offset 16
+ 174              		.cfi_offset 4, -16
+ 175              		.cfi_offset 5, -12
+ 176              		.cfi_offset 6, -8
+ 177              		.cfi_offset 14, -4
+ 178              	.LVL18:
+  63:main.c        ****     b |= (Qb_Read() & 1u) << 1;
+ 179              		.loc 1 63 0
+ 180 0002 FFF7FEFF 		bl	Qa_Read
+ 181              	.LVL19:
+ 182 0006 0500     		movs	r5, r0
+ 183              	.LVL20:
+  64:main.c        ****     b |= (Qc_Read() & 1u) << 2;
+ 184              		.loc 1 64 0
+ 185 0008 FFF7FEFF 		bl	Qb_Read
+ 186              	.LVL21:
+ 187 000c 0124     		movs	r4, #1
+ 188 000e 0300     		movs	r3, r0
+ 189 0010 2340     		ands	r3, r4
+ 190 0012 5B00     		lsls	r3, r3, #1
+ 191 0014 2540     		ands	r5, r4
+ 192              	.LVL22:
+ 193 0016 1D43     		orrs	r5, r3
+ 194              	.LVL23:
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 6
+
+
+  65:main.c        ****     b |= (Qd_Read() & 1u) << 3;
+ 195              		.loc 1 65 0
+ 196 0018 FFF7FEFF 		bl	Qc_Read
+ 197              	.LVL24:
+ 198 001c 2040     		ands	r0, r4
+ 199 001e 8000     		lsls	r0, r0, #2
+ 200 0020 0543     		orrs	r5, r0
+ 201              	.LVL25:
+  66:main.c        ****     b |= (Qe_Read() & 1u) << 4;
+ 202              		.loc 1 66 0
+ 203 0022 FFF7FEFF 		bl	Qd_Read
+ 204              	.LVL26:
+ 205 0026 2040     		ands	r0, r4
+ 206 0028 C000     		lsls	r0, r0, #3
+ 207 002a 0543     		orrs	r5, r0
+ 208              	.LVL27:
+  67:main.c        ****     b |= (Qf_Read() & 1u) << 5;
+ 209              		.loc 1 67 0
+ 210 002c FFF7FEFF 		bl	Qe_Read
+ 211              	.LVL28:
+ 212 0030 2040     		ands	r0, r4
+ 213 0032 0001     		lsls	r0, r0, #4
+ 214 0034 0543     		orrs	r5, r0
+ 215              	.LVL29:
+  68:main.c        ****     b |= (Qg_Read() & 1u) << 6;
+ 216              		.loc 1 68 0
+ 217 0036 FFF7FEFF 		bl	Qf_Read
+ 218              	.LVL30:
+ 219 003a 2040     		ands	r0, r4
+ 220 003c 4001     		lsls	r0, r0, #5
+ 221 003e 0543     		orrs	r5, r0
+ 222              	.LVL31:
+  69:main.c        ****     b |= (Qh_Read() & 1u) << 7;
+ 223              		.loc 1 69 0
+ 224 0040 FFF7FEFF 		bl	Qg_Read
+ 225              	.LVL32:
+ 226 0044 2040     		ands	r0, r4
+ 227 0046 8001     		lsls	r0, r0, #6
+ 228 0048 0543     		orrs	r5, r0
+ 229              	.LVL33:
+  70:main.c        ****     return b;
+ 230              		.loc 1 70 0
+ 231 004a FFF7FEFF 		bl	Qh_Read
+ 232              	.LVL34:
+ 233 004e 2040     		ands	r0, r4
+ 234 0050 C001     		lsls	r0, r0, #7
+ 235 0052 2843     		orrs	r0, r5
+ 236              	.LVL35:
+  72:main.c        **** 
+ 237              		.loc 1 72 0
+ 238              		@ sp needed
+ 239 0054 70BD     		pop	{r4, r5, r6, pc}
+ 240              		.cfi_endproc
+ 241              	.LFE40:
+ 242              		.size	read_q, .-read_q
+ 243 0056 C046     		.section	.text.main,"ax",%progbits
+ 244              		.align	2
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 7
+
+
+ 245              		.global	main
+ 246              		.code	16
+ 247              		.thumb_func
+ 248              		.type	main, %function
+ 249              	main:
+ 250              	.LFB42:
+  79:main.c        **** 
+  80:main.c        **** int main(void)
+  81:main.c        **** {
+ 251              		.loc 1 81 0
+ 252              		.cfi_startproc
+ 253              		@ args = 0, pretend = 0, frame = 64
+ 254              		@ frame_needed = 0, uses_anonymous_args = 0
+ 255 0000 70B5     		push	{r4, r5, r6, lr}
+ 256              		.cfi_def_cfa_offset 16
+ 257              		.cfi_offset 4, -16
+ 258              		.cfi_offset 5, -12
+ 259              		.cfi_offset 6, -8
+ 260              		.cfi_offset 14, -4
+ 261 0002 90B0     		sub	sp, sp, #64
+ 262              		.cfi_def_cfa_offset 80
+  82:main.c        ****     CyGlobalIntEnable;
+ 263              		.loc 1 82 0
+ 264              		.syntax divided
+ 265              	@ 82 "main.c" 1
+ 266 0004 62B6     		CPSIE   i
+ 267              	@ 0 "" 2
+  83:main.c        ****     UART_Start();
+ 268              		.loc 1 83 0
+ 269              		.thumb
+ 270              		.syntax unified
+ 271 0006 FFF7FEFF 		bl	UART_Start
+ 272              	.LVL36:
+  84:main.c        **** 
+  85:main.c        ****     SER_Write(0);
+ 273              		.loc 1 85 0
+ 274 000a 0020     		movs	r0, #0
+ 275 000c FFF7FEFF 		bl	SER_Write
+ 276              	.LVL37:
+  86:main.c        ****     SRCLK_Write(0);
+ 277              		.loc 1 86 0
+ 278 0010 0020     		movs	r0, #0
+ 279 0012 FFF7FEFF 		bl	SRCLK_Write
+ 280              	.LVL38:
+  87:main.c        ****     RCLK_Write(0);
+ 281              		.loc 1 87 0
+ 282 0016 0020     		movs	r0, #0
+ 283 0018 FFF7FEFF 		bl	RCLK_Write
+ 284              	.LVL39:
+  88:main.c        **** 
+  89:main.c        ****     UART_UartPutString("HC595 test start\r\n");
+ 285              		.loc 1 89 0
+ 286 001c 1648     		ldr	r0, .L15
+ 287 001e FFF7FEFF 		bl	UART_UartPutString
+ 288              	.LVL40:
+ 289              	.LBB12:
+  90:main.c        **** 
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 8
+
+
+  91:main.c        ****     char buf[64];
+  92:main.c        ****     uint8_t fail = 0;
+  93:main.c        **** 
+  94:main.c        ****     for (uint16_t v = 0; v < 256; ++v)
+ 290              		.loc 1 94 0
+ 291 0022 0024     		movs	r4, #0
+ 292              	.LBE12:
+  92:main.c        **** 
+ 293              		.loc 1 92 0
+ 294 0024 0026     		movs	r6, #0
+ 295              	.LBB14:
+ 296              		.loc 1 94 0
+ 297 0026 1CE0     		b	.L8
+ 298              	.LVL41:
+ 299              	.L11:
+ 300              	.LBB13:
+  95:main.c        ****     {
+  96:main.c        ****         uint8_t out = (uint8_t)v;
+ 301              		.loc 1 96 0
+ 302 0028 E5B2     		uxtb	r5, r4
+ 303              	.LVL42:
+  97:main.c        ****         write_byte(out);
+ 304              		.loc 1 97 0
+ 305 002a 2800     		movs	r0, r5
+ 306 002c FFF7FEFF 		bl	write_byte
+ 307              	.LVL43:
+  98:main.c        ****         CyDelay(1);
+ 308              		.loc 1 98 0
+ 309 0030 0120     		movs	r0, #1
+ 310 0032 FFF7FEFF 		bl	CyDelay
+ 311              	.LVL44:
+  99:main.c        ****         uint8_t in = read_q();
+ 312              		.loc 1 99 0
+ 313 0036 FFF7FEFF 		bl	read_q
+ 314              	.LVL45:
+ 315 003a 0300     		movs	r3, r0
+ 316              	.LVL46:
+ 100:main.c        **** 
+ 101:main.c        ****         if (in == out)
+ 317              		.loc 1 101 0
+ 318 003c 8542     		cmp	r5, r0
+ 319 003e 05D1     		bne	.L9
+ 102:main.c        ****         {
+ 103:main.c        ****             sprintf(buf, "PASS out=0x%02X in=0x%02X\r\n", out, in);
+ 320              		.loc 1 103 0
+ 321 0040 2A00     		movs	r2, r5
+ 322 0042 0E49     		ldr	r1, .L15+4
+ 323 0044 6846     		mov	r0, sp
+ 324              	.LVL47:
+ 325 0046 FFF7FEFF 		bl	sprintf
+ 326              	.LVL48:
+ 327 004a 05E0     		b	.L10
+ 328              	.LVL49:
+ 329              	.L9:
+ 104:main.c        ****         }
+ 105:main.c        ****         else
+ 106:main.c        ****         {
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 9
+
+
+ 107:main.c        ****             sprintf(buf, "FAIL out=0x%02X in=0x%02X\r\n", out, in);
+ 330              		.loc 1 107 0
+ 331 004c 2A00     		movs	r2, r5
+ 332 004e 0C49     		ldr	r1, .L15+8
+ 333 0050 6846     		mov	r0, sp
+ 334              	.LVL50:
+ 335 0052 FFF7FEFF 		bl	sprintf
+ 336              	.LVL51:
+ 108:main.c        ****             fail = 1;
+ 337              		.loc 1 108 0
+ 338 0056 0126     		movs	r6, #1
+ 339              	.LVL52:
+ 340              	.L10:
+ 109:main.c        ****         }
+ 110:main.c        ****         UART_UartPutString(buf);
+ 341              		.loc 1 110 0 discriminator 2
+ 342 0058 6846     		mov	r0, sp
+ 343 005a FFF7FEFF 		bl	UART_UartPutString
+ 344              	.LVL53:
+ 345              	.LBE13:
+  94:main.c        ****     {
+ 346              		.loc 1 94 0 discriminator 2
+ 347 005e 0134     		adds	r4, r4, #1
+ 348              	.LVL54:
+ 349 0060 A4B2     		uxth	r4, r4
+ 350              	.LVL55:
+ 351              	.L8:
+  94:main.c        ****     {
+ 352              		.loc 1 94 0 is_stmt 0 discriminator 1
+ 353 0062 FF2C     		cmp	r4, #255
+ 354 0064 E0D9     		bls	.L11
+ 355              	.LBE14:
+ 111:main.c        ****     }
+ 112:main.c        **** 
+ 113:main.c        ****     UART_UartPutString(fail ? "RESULT: FAIL\r\n" : "RESULT: PASS\r\n");
+ 356              		.loc 1 113 0 is_stmt 1
+ 357 0066 002E     		cmp	r6, #0
+ 358 0068 01D0     		beq	.L14
+ 359 006a 0648     		ldr	r0, .L15+12
+ 360 006c 00E0     		b	.L12
+ 361              	.L14:
+ 362 006e 0648     		ldr	r0, .L15+16
+ 363              	.L12:
+ 364              		.loc 1 113 0 is_stmt 0 discriminator 4
+ 365 0070 FFF7FEFF 		bl	UART_UartPutString
+ 366              	.LVL56:
+ 367              	.L13:
+ 368 0074 FEE7     		b	.L13
+ 369              	.L16:
+ 370 0076 C046     		.align	2
+ 371              	.L15:
+ 372 0078 20000000 		.word	.LC4
+ 373 007c 34000000 		.word	.LC6
+ 374 0080 50000000 		.word	.LC8
+ 375 0084 00000000 		.word	.LC0
+ 376 0088 10000000 		.word	.LC2
+ 377              		.cfi_endproc
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 10
+
+
+ 378              	.LFE42:
+ 379              		.size	main, .-main
+ 380              		.section	.rodata.str1.4,"aMS",%progbits,1
+ 381              		.align	2
+ 382              	.LC0:
+ 383 0000 52455355 		.ascii	"RESULT: FAIL\015\012\000"
+ 383      4C543A20 
+ 383      4641494C 
+ 383      0D0A00
+ 384 000f 00       		.space	1
+ 385              	.LC2:
+ 386 0010 52455355 		.ascii	"RESULT: PASS\015\012\000"
+ 386      4C543A20 
+ 386      50415353 
+ 386      0D0A00
+ 387 001f 00       		.space	1
+ 388              	.LC4:
+ 389 0020 48433539 		.ascii	"HC595 test start\015\012\000"
+ 389      35207465 
+ 389      73742073 
+ 389      74617274 
+ 389      0D0A00
+ 390 0033 00       		.space	1
+ 391              	.LC6:
+ 392 0034 50415353 		.ascii	"PASS out=0x%02X in=0x%02X\015\012\000"
+ 392      206F7574 
+ 392      3D307825 
+ 392      30325820 
+ 392      696E3D30 
+ 393              	.LC8:
+ 394 0050 4641494C 		.ascii	"FAIL out=0x%02X in=0x%02X\015\012\000"
+ 394      206F7574 
+ 394      3D307825 
+ 394      30325820 
+ 394      696E3D30 
+ 395              		.text
+ 396              	.Letext0:
+ 397              		.file 2 "c:\\program files (x86)\\cypress\\psoc creator\\4.4\\psoc creator\\import\\gnu\\arm\\5.4.
+ 398              		.file 3 "c:\\program files (x86)\\cypress\\psoc creator\\4.4\\psoc creator\\import\\gnu\\arm\\5.4.
+ 399              		.file 4 "Generated_Source\\PSoC4/SRCLK.h"
+ 400              		.file 5 "Generated_Source\\PSoC4/CyLib.h"
+ 401              		.file 6 "Generated_Source\\PSoC4/SER.h"
+ 402              		.file 7 "Generated_Source\\PSoC4/RCLK.h"
+ 403              		.file 8 "Generated_Source\\PSoC4/Qa.h"
+ 404              		.file 9 "Generated_Source\\PSoC4/Qb.h"
+ 405              		.file 10 "Generated_Source\\PSoC4/Qc.h"
+ 406              		.file 11 "Generated_Source\\PSoC4/Qd.h"
+ 407              		.file 12 "Generated_Source\\PSoC4/Qe.h"
+ 408              		.file 13 "Generated_Source\\PSoC4/Qf.h"
+ 409              		.file 14 "Generated_Source\\PSoC4/Qg.h"
+ 410              		.file 15 "Generated_Source\\PSoC4/Qh.h"
+ 411              		.file 16 "c:\\program files (x86)\\cypress\\psoc creator\\4.4\\psoc creator\\import\\gnu\\arm\\5.4
+ 412              		.file 17 "Generated_Source\\PSoC4/UART_SPI_UART.h"
+ 413              		.file 18 "Generated_Source\\PSoC4/UART.h"
+ 414              		.section	.debug_info,"",%progbits
+ 415              	.Ldebug_info0:
+ 416 0000 BA040000 		.4byte	0x4ba
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 11
+
+
+ 417 0004 0400     		.2byte	0x4
+ 418 0006 00000000 		.4byte	.Ldebug_abbrev0
+ 419 000a 04       		.byte	0x4
+ 420 000b 01       		.uleb128 0x1
+ 421 000c 28010000 		.4byte	.LASF41
+ 422 0010 0C       		.byte	0xc
+ 423 0011 CD010000 		.4byte	.LASF42
+ 424 0015 33020000 		.4byte	.LASF43
+ 425 0019 18000000 		.4byte	.Ldebug_ranges0+0x18
+ 426 001d 00000000 		.4byte	0
+ 427 0021 00000000 		.4byte	.Ldebug_line0
+ 428 0025 02       		.uleb128 0x2
+ 429 0026 01       		.byte	0x1
+ 430 0027 06       		.byte	0x6
+ 431 0028 27020000 		.4byte	.LASF0
+ 432 002c 03       		.uleb128 0x3
+ 433 002d 07000000 		.4byte	.LASF3
+ 434 0031 02       		.byte	0x2
+ 435 0032 1D       		.byte	0x1d
+ 436 0033 37000000 		.4byte	0x37
+ 437 0037 02       		.uleb128 0x2
+ 438 0038 01       		.byte	0x1
+ 439 0039 08       		.byte	0x8
+ 440 003a 5B000000 		.4byte	.LASF1
+ 441 003e 02       		.uleb128 0x2
+ 442 003f 02       		.byte	0x2
+ 443 0040 05       		.byte	0x5
+ 444 0041 F7010000 		.4byte	.LASF2
+ 445 0045 03       		.uleb128 0x3
+ 446 0046 B9000000 		.4byte	.LASF4
+ 447 004a 02       		.byte	0x2
+ 448 004b 2B       		.byte	0x2b
+ 449 004c 50000000 		.4byte	0x50
+ 450 0050 02       		.uleb128 0x2
+ 451 0051 02       		.byte	0x2
+ 452 0052 07       		.byte	0x7
+ 453 0053 90000000 		.4byte	.LASF5
+ 454 0057 02       		.uleb128 0x2
+ 455 0058 04       		.byte	0x4
+ 456 0059 05       		.byte	0x5
+ 457 005a 12020000 		.4byte	.LASF6
+ 458 005e 02       		.uleb128 0x2
+ 459 005f 04       		.byte	0x4
+ 460 0060 07       		.byte	0x7
+ 461 0061 7E000000 		.4byte	.LASF7
+ 462 0065 02       		.uleb128 0x2
+ 463 0066 08       		.byte	0x8
+ 464 0067 05       		.byte	0x5
+ 465 0068 BF010000 		.4byte	.LASF8
+ 466 006c 02       		.uleb128 0x2
+ 467 006d 08       		.byte	0x8
+ 468 006e 07       		.byte	0x7
+ 469 006f F9000000 		.4byte	.LASF9
+ 470 0073 04       		.uleb128 0x4
+ 471 0074 04       		.byte	0x4
+ 472 0075 05       		.byte	0x5
+ 473 0076 696E7400 		.ascii	"int\000"
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 12
+
+
+ 474 007a 02       		.uleb128 0x2
+ 475 007b 04       		.byte	0x4
+ 476 007c 07       		.byte	0x7
+ 477 007d EC000000 		.4byte	.LASF10
+ 478 0081 03       		.uleb128 0x3
+ 479 0082 10010000 		.4byte	.LASF11
+ 480 0086 03       		.byte	0x3
+ 481 0087 18       		.byte	0x18
+ 482 0088 2C000000 		.4byte	0x2c
+ 483 008c 03       		.uleb128 0x3
+ 484 008d 01020000 		.4byte	.LASF12
+ 485 0091 03       		.byte	0x3
+ 486 0092 24       		.byte	0x24
+ 487 0093 45000000 		.4byte	0x45
+ 488 0097 02       		.uleb128 0x2
+ 489 0098 04       		.byte	0x4
+ 490 0099 04       		.byte	0x4
+ 491 009a 4B000000 		.4byte	.LASF13
+ 492 009e 02       		.uleb128 0x2
+ 493 009f 08       		.byte	0x8
+ 494 00a0 04       		.byte	0x4
+ 495 00a1 C4000000 		.4byte	.LASF14
+ 496 00a5 02       		.uleb128 0x2
+ 497 00a6 01       		.byte	0x1
+ 498 00a7 08       		.byte	0x8
+ 499 00a8 D4010000 		.4byte	.LASF15
+ 500 00ac 02       		.uleb128 0x2
+ 501 00ad 08       		.byte	0x8
+ 502 00ae 04       		.byte	0x4
+ 503 00af 1B020000 		.4byte	.LASF16
+ 504 00b3 02       		.uleb128 0x2
+ 505 00b4 04       		.byte	0x4
+ 506 00b5 07       		.byte	0x7
+ 507 00b6 B6010000 		.4byte	.LASF17
+ 508 00ba 05       		.uleb128 0x5
+ 509 00bb 11000000 		.4byte	.LASF18
+ 510 00bf 01       		.byte	0x1
+ 511 00c0 12       		.byte	0x12
+ 512 00c1 03       		.byte	0x3
+ 513 00c2 06       		.uleb128 0x6
+ 514 00c3 E5010000 		.4byte	.LASF20
+ 515 00c7 01       		.byte	0x1
+ 516 00c8 24       		.byte	0x24
+ 517 00c9 00000000 		.4byte	.LFB38
+ 518 00cd 3A000000 		.4byte	.LFE38-.LFB38
+ 519 00d1 01       		.uleb128 0x1
+ 520 00d2 9C       		.byte	0x9c
+ 521 00d3 82010000 		.4byte	0x182
+ 522 00d7 07       		.uleb128 0x7
+ 523 00d8 51000000 		.4byte	.LASF23
+ 524 00dc 01       		.byte	0x1
+ 525 00dd 24       		.byte	0x24
+ 526 00de 81000000 		.4byte	0x81
+ 527 00e2 00000000 		.4byte	.LLST0
+ 528 00e6 08       		.uleb128 0x8
+ 529 00e7 04000000 		.4byte	.LBB5
+ 530 00eb 34000000 		.4byte	.LBE5-.LBB5
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 13
+
+
+ 531 00ef 09       		.uleb128 0x9
+ 532 00f0 6900     		.ascii	"i\000"
+ 533 00f2 01       		.byte	0x1
+ 534 00f3 27       		.byte	0x27
+ 535 00f4 73000000 		.4byte	0x73
+ 536 00f8 21000000 		.4byte	.LLST1
+ 537 00fc 0A       		.uleb128 0xa
+ 538 00fd BA000000 		.4byte	0xba
+ 539 0101 1A000000 		.4byte	.LBB6
+ 540 0105 18000000 		.4byte	.LBE6-.LBB6
+ 541 0109 01       		.byte	0x1
+ 542 010a 2B       		.byte	0x2b
+ 543 010b 58010000 		.4byte	0x158
+ 544 010f 0B       		.uleb128 0xb
+ 545 0110 20000000 		.4byte	.LVL5
+ 546 0114 0C040000 		.4byte	0x40c
+ 547 0118 22010000 		.4byte	0x122
+ 548 011c 0C       		.uleb128 0xc
+ 549 011d 01       		.uleb128 0x1
+ 550 011e 50       		.byte	0x50
+ 551 011f 01       		.uleb128 0x1
+ 552 0120 31       		.byte	0x31
+ 553 0121 00       		.byte	0
+ 554 0122 0B       		.uleb128 0xb
+ 555 0123 26000000 		.4byte	.LVL6
+ 556 0127 17040000 		.4byte	0x417
+ 557 012b 35010000 		.4byte	0x135
+ 558 012f 0C       		.uleb128 0xc
+ 559 0130 01       		.uleb128 0x1
+ 560 0131 50       		.byte	0x50
+ 561 0132 01       		.uleb128 0x1
+ 562 0133 31       		.byte	0x31
+ 563 0134 00       		.byte	0
+ 564 0135 0B       		.uleb128 0xb
+ 565 0136 2C000000 		.4byte	.LVL7
+ 566 013a 0C040000 		.4byte	0x40c
+ 567 013e 48010000 		.4byte	0x148
+ 568 0142 0C       		.uleb128 0xc
+ 569 0143 01       		.uleb128 0x1
+ 570 0144 50       		.byte	0x50
+ 571 0145 01       		.uleb128 0x1
+ 572 0146 30       		.byte	0x30
+ 573 0147 00       		.byte	0
+ 574 0148 0D       		.uleb128 0xd
+ 575 0149 32000000 		.4byte	.LVL8
+ 576 014d 17040000 		.4byte	0x417
+ 577 0151 0C       		.uleb128 0xc
+ 578 0152 01       		.uleb128 0x1
+ 579 0153 50       		.byte	0x50
+ 580 0154 01       		.uleb128 0x1
+ 581 0155 31       		.byte	0x31
+ 582 0156 00       		.byte	0
+ 583 0157 00       		.byte	0
+ 584 0158 0B       		.uleb128 0xb
+ 585 0159 14000000 		.4byte	.LVL3
+ 586 015d 22040000 		.4byte	0x422
+ 587 0161 71010000 		.4byte	0x171
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 14
+
+
+ 588 0165 0C       		.uleb128 0xc
+ 589 0166 01       		.uleb128 0x1
+ 590 0167 50       		.byte	0x50
+ 591 0168 07       		.uleb128 0x7
+ 592 0169 75       		.byte	0x75
+ 593 016a 00       		.sleb128 0
+ 594 016b 74       		.byte	0x74
+ 595 016c 00       		.sleb128 0
+ 596 016d 26       		.byte	0x26
+ 597 016e 31       		.byte	0x31
+ 598 016f 1A       		.byte	0x1a
+ 599 0170 00       		.byte	0
+ 600 0171 0D       		.uleb128 0xd
+ 601 0172 1A000000 		.4byte	.LVL4
+ 602 0176 17040000 		.4byte	0x417
+ 603 017a 0C       		.uleb128 0xc
+ 604 017b 01       		.uleb128 0x1
+ 605 017c 50       		.byte	0x50
+ 606 017d 01       		.uleb128 0x1
+ 607 017e 31       		.byte	0x31
+ 608 017f 00       		.byte	0
+ 609 0180 00       		.byte	0
+ 610 0181 00       		.byte	0
+ 611 0182 05       		.uleb128 0x5
+ 612 0183 AE000000 		.4byte	.LASF19
+ 613 0187 01       		.byte	0x1
+ 614 0188 1A       		.byte	0x1a
+ 615 0189 03       		.byte	0x3
+ 616 018a 06       		.uleb128 0x6
+ 617 018b CB000000 		.4byte	.LASF21
+ 618 018f 01       		.byte	0x1
+ 619 0190 37       		.byte	0x37
+ 620 0191 00000000 		.4byte	.LFB39
+ 621 0195 1C000000 		.4byte	.LFE39-.LFB39
+ 622 0199 01       		.uleb128 0x1
+ 623 019a 9C       		.byte	0x9c
+ 624 019b F8010000 		.4byte	0x1f8
+ 625 019f 0E       		.uleb128 0xe
+ 626 01a0 82010000 		.4byte	0x182
+ 627 01a4 02000000 		.4byte	.LBB10
+ 628 01a8 18000000 		.4byte	.LBE10-.LBB10
+ 629 01ac 01       		.byte	0x1
+ 630 01ad 39       		.byte	0x39
+ 631 01ae 0B       		.uleb128 0xb
+ 632 01af 08000000 		.4byte	.LVL11
+ 633 01b3 2D040000 		.4byte	0x42d
+ 634 01b7 C1010000 		.4byte	0x1c1
+ 635 01bb 0C       		.uleb128 0xc
+ 636 01bc 01       		.uleb128 0x1
+ 637 01bd 50       		.byte	0x50
+ 638 01be 01       		.uleb128 0x1
+ 639 01bf 31       		.byte	0x31
+ 640 01c0 00       		.byte	0
+ 641 01c1 0B       		.uleb128 0xb
+ 642 01c2 0E000000 		.4byte	.LVL12
+ 643 01c6 17040000 		.4byte	0x417
+ 644 01ca D4010000 		.4byte	0x1d4
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 15
+
+
+ 645 01ce 0C       		.uleb128 0xc
+ 646 01cf 01       		.uleb128 0x1
+ 647 01d0 50       		.byte	0x50
+ 648 01d1 01       		.uleb128 0x1
+ 649 01d2 31       		.byte	0x31
+ 650 01d3 00       		.byte	0
+ 651 01d4 0B       		.uleb128 0xb
+ 652 01d5 14000000 		.4byte	.LVL13
+ 653 01d9 2D040000 		.4byte	0x42d
+ 654 01dd E7010000 		.4byte	0x1e7
+ 655 01e1 0C       		.uleb128 0xc
+ 656 01e2 01       		.uleb128 0x1
+ 657 01e3 50       		.byte	0x50
+ 658 01e4 01       		.uleb128 0x1
+ 659 01e5 30       		.byte	0x30
+ 660 01e6 00       		.byte	0
+ 661 01e7 0D       		.uleb128 0xd
+ 662 01e8 1A000000 		.4byte	.LVL14
+ 663 01ec 17040000 		.4byte	0x417
+ 664 01f0 0C       		.uleb128 0xc
+ 665 01f1 01       		.uleb128 0x1
+ 666 01f2 50       		.byte	0x50
+ 667 01f3 01       		.uleb128 0x1
+ 668 01f4 31       		.byte	0x31
+ 669 01f5 00       		.byte	0
+ 670 01f6 00       		.byte	0
+ 671 01f7 00       		.byte	0
+ 672 01f8 06       		.uleb128 0x6
+ 673 01f9 73000000 		.4byte	.LASF22
+ 674 01fd 01       		.byte	0x1
+ 675 01fe 4A       		.byte	0x4a
+ 676 01ff 00000000 		.4byte	.LFB41
+ 677 0203 0C000000 		.4byte	.LFE41-.LFB41
+ 678 0207 01       		.uleb128 0x1
+ 679 0208 9C       		.byte	0x9c
+ 680 0209 2F020000 		.4byte	0x22f
+ 681 020d 07       		.uleb128 0x7
+ 682 020e 51000000 		.4byte	.LASF23
+ 683 0212 01       		.byte	0x1
+ 684 0213 4A       		.byte	0x4a
+ 685 0214 81000000 		.4byte	0x81
+ 686 0218 40000000 		.4byte	.LLST2
+ 687 021c 0F       		.uleb128 0xf
+ 688 021d 06000000 		.4byte	.LVL16
+ 689 0221 C2000000 		.4byte	0xc2
+ 690 0225 0F       		.uleb128 0xf
+ 691 0226 0A000000 		.4byte	.LVL17
+ 692 022a 8A010000 		.4byte	0x18a
+ 693 022e 00       		.byte	0
+ 694 022f 10       		.uleb128 0x10
+ 695 0230 00000000 		.4byte	.LASF44
+ 696 0234 01       		.byte	0x1
+ 697 0235 3C       		.byte	0x3c
+ 698 0236 81000000 		.4byte	0x81
+ 699 023a 00000000 		.4byte	.LFB40
+ 700 023e 56000000 		.4byte	.LFE40-.LFB40
+ 701 0242 01       		.uleb128 0x1
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 16
+
+
+ 702 0243 9C       		.byte	0x9c
+ 703 0244 9E020000 		.4byte	0x29e
+ 704 0248 09       		.uleb128 0x9
+ 705 0249 6200     		.ascii	"b\000"
+ 706 024b 01       		.byte	0x1
+ 707 024c 3E       		.byte	0x3e
+ 708 024d 81000000 		.4byte	0x81
+ 709 0251 61000000 		.4byte	.LLST3
+ 710 0255 0F       		.uleb128 0xf
+ 711 0256 06000000 		.4byte	.LVL19
+ 712 025a 38040000 		.4byte	0x438
+ 713 025e 0F       		.uleb128 0xf
+ 714 025f 0C000000 		.4byte	.LVL21
+ 715 0263 43040000 		.4byte	0x443
+ 716 0267 0F       		.uleb128 0xf
+ 717 0268 1C000000 		.4byte	.LVL24
+ 718 026c 4E040000 		.4byte	0x44e
+ 719 0270 0F       		.uleb128 0xf
+ 720 0271 26000000 		.4byte	.LVL26
+ 721 0275 59040000 		.4byte	0x459
+ 722 0279 0F       		.uleb128 0xf
+ 723 027a 30000000 		.4byte	.LVL28
+ 724 027e 64040000 		.4byte	0x464
+ 725 0282 0F       		.uleb128 0xf
+ 726 0283 3A000000 		.4byte	.LVL30
+ 727 0287 6F040000 		.4byte	0x46f
+ 728 028b 0F       		.uleb128 0xf
+ 729 028c 44000000 		.4byte	.LVL32
+ 730 0290 7A040000 		.4byte	0x47a
+ 731 0294 0F       		.uleb128 0xf
+ 732 0295 4E000000 		.4byte	.LVL34
+ 733 0299 85040000 		.4byte	0x485
+ 734 029d 00       		.byte	0
+ 735 029e 11       		.uleb128 0x11
+ 736 029f D5000000 		.4byte	.LASF45
+ 737 02a3 01       		.byte	0x1
+ 738 02a4 50       		.byte	0x50
+ 739 02a5 73000000 		.4byte	0x73
+ 740 02a9 00000000 		.4byte	.LFB42
+ 741 02ad 8C000000 		.4byte	.LFE42-.LFB42
+ 742 02b1 01       		.uleb128 0x1
+ 743 02b2 9C       		.byte	0x9c
+ 744 02b3 FC030000 		.4byte	0x3fc
+ 745 02b7 12       		.uleb128 0x12
+ 746 02b8 62756600 		.ascii	"buf\000"
+ 747 02bc 01       		.byte	0x1
+ 748 02bd 5B       		.byte	0x5b
+ 749 02be FC030000 		.4byte	0x3fc
+ 750 02c2 03       		.uleb128 0x3
+ 751 02c3 91       		.byte	0x91
+ 752 02c4 B07F     		.sleb128 -80
+ 753 02c6 13       		.uleb128 0x13
+ 754 02c7 56000000 		.4byte	.LASF24
+ 755 02cb 01       		.byte	0x1
+ 756 02cc 5C       		.byte	0x5c
+ 757 02cd 81000000 		.4byte	0x81
+ 758 02d1 9A000000 		.4byte	.LLST4
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 17
+
+
+ 759 02d5 14       		.uleb128 0x14
+ 760 02d6 00000000 		.4byte	.Ldebug_ranges0+0
+ 761 02da 99030000 		.4byte	0x399
+ 762 02de 09       		.uleb128 0x9
+ 763 02df 7600     		.ascii	"v\000"
+ 764 02e1 01       		.byte	0x1
+ 765 02e2 5E       		.byte	0x5e
+ 766 02e3 8C000000 		.4byte	0x8c
+ 767 02e7 D0000000 		.4byte	.LLST5
+ 768 02eb 08       		.uleb128 0x8
+ 769 02ec 28000000 		.4byte	.LBB13
+ 770 02f0 36000000 		.4byte	.LBE13-.LBB13
+ 771 02f4 09       		.uleb128 0x9
+ 772 02f5 6F757400 		.ascii	"out\000"
+ 773 02f9 01       		.byte	0x1
+ 774 02fa 60       		.byte	0x60
+ 775 02fb 81000000 		.4byte	0x81
+ 776 02ff FA000000 		.4byte	.LLST6
+ 777 0303 09       		.uleb128 0x9
+ 778 0304 696E00   		.ascii	"in\000"
+ 779 0307 01       		.byte	0x1
+ 780 0308 63       		.byte	0x63
+ 781 0309 81000000 		.4byte	0x81
+ 782 030d 0D010000 		.4byte	.LLST7
+ 783 0311 0B       		.uleb128 0xb
+ 784 0312 30000000 		.4byte	.LVL43
+ 785 0316 F8010000 		.4byte	0x1f8
+ 786 031a 25030000 		.4byte	0x325
+ 787 031e 0C       		.uleb128 0xc
+ 788 031f 01       		.uleb128 0x1
+ 789 0320 50       		.byte	0x50
+ 790 0321 02       		.uleb128 0x2
+ 791 0322 75       		.byte	0x75
+ 792 0323 00       		.sleb128 0
+ 793 0324 00       		.byte	0
+ 794 0325 0B       		.uleb128 0xb
+ 795 0326 36000000 		.4byte	.LVL44
+ 796 032a 90040000 		.4byte	0x490
+ 797 032e 38030000 		.4byte	0x338
+ 798 0332 0C       		.uleb128 0xc
+ 799 0333 01       		.uleb128 0x1
+ 800 0334 50       		.byte	0x50
+ 801 0335 01       		.uleb128 0x1
+ 802 0336 31       		.byte	0x31
+ 803 0337 00       		.byte	0
+ 804 0338 0F       		.uleb128 0xf
+ 805 0339 3A000000 		.4byte	.LVL45
+ 806 033d 2F020000 		.4byte	0x22f
+ 807 0341 0B       		.uleb128 0xb
+ 808 0342 4A000000 		.4byte	.LVL48
+ 809 0346 9B040000 		.4byte	0x49b
+ 810 034a 64030000 		.4byte	0x364
+ 811 034e 0C       		.uleb128 0xc
+ 812 034f 01       		.uleb128 0x1
+ 813 0350 50       		.byte	0x50
+ 814 0351 02       		.uleb128 0x2
+ 815 0352 7D       		.byte	0x7d
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 18
+
+
+ 816 0353 00       		.sleb128 0
+ 817 0354 0C       		.uleb128 0xc
+ 818 0355 01       		.uleb128 0x1
+ 819 0356 51       		.byte	0x51
+ 820 0357 05       		.uleb128 0x5
+ 821 0358 03       		.byte	0x3
+ 822 0359 34000000 		.4byte	.LC6
+ 823 035d 0C       		.uleb128 0xc
+ 824 035e 01       		.uleb128 0x1
+ 825 035f 52       		.byte	0x52
+ 826 0360 02       		.uleb128 0x2
+ 827 0361 75       		.byte	0x75
+ 828 0362 00       		.sleb128 0
+ 829 0363 00       		.byte	0
+ 830 0364 0B       		.uleb128 0xb
+ 831 0365 56000000 		.4byte	.LVL51
+ 832 0369 9B040000 		.4byte	0x49b
+ 833 036d 87030000 		.4byte	0x387
+ 834 0371 0C       		.uleb128 0xc
+ 835 0372 01       		.uleb128 0x1
+ 836 0373 50       		.byte	0x50
+ 837 0374 02       		.uleb128 0x2
+ 838 0375 7D       		.byte	0x7d
+ 839 0376 00       		.sleb128 0
+ 840 0377 0C       		.uleb128 0xc
+ 841 0378 01       		.uleb128 0x1
+ 842 0379 51       		.byte	0x51
+ 843 037a 05       		.uleb128 0x5
+ 844 037b 03       		.byte	0x3
+ 845 037c 50000000 		.4byte	.LC8
+ 846 0380 0C       		.uleb128 0xc
+ 847 0381 01       		.uleb128 0x1
+ 848 0382 52       		.byte	0x52
+ 849 0383 02       		.uleb128 0x2
+ 850 0384 75       		.byte	0x75
+ 851 0385 00       		.sleb128 0
+ 852 0386 00       		.byte	0
+ 853 0387 0D       		.uleb128 0xd
+ 854 0388 5E000000 		.4byte	.LVL53
+ 855 038c A6040000 		.4byte	0x4a6
+ 856 0390 0C       		.uleb128 0xc
+ 857 0391 01       		.uleb128 0x1
+ 858 0392 50       		.byte	0x50
+ 859 0393 02       		.uleb128 0x2
+ 860 0394 7D       		.byte	0x7d
+ 861 0395 00       		.sleb128 0
+ 862 0396 00       		.byte	0
+ 863 0397 00       		.byte	0
+ 864 0398 00       		.byte	0
+ 865 0399 0F       		.uleb128 0xf
+ 866 039a 0A000000 		.4byte	.LVL36
+ 867 039e B2040000 		.4byte	0x4b2
+ 868 03a2 0B       		.uleb128 0xb
+ 869 03a3 10000000 		.4byte	.LVL37
+ 870 03a7 22040000 		.4byte	0x422
+ 871 03ab B5030000 		.4byte	0x3b5
+ 872 03af 0C       		.uleb128 0xc
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 19
+
+
+ 873 03b0 01       		.uleb128 0x1
+ 874 03b1 50       		.byte	0x50
+ 875 03b2 01       		.uleb128 0x1
+ 876 03b3 30       		.byte	0x30
+ 877 03b4 00       		.byte	0
+ 878 03b5 0B       		.uleb128 0xb
+ 879 03b6 16000000 		.4byte	.LVL38
+ 880 03ba 0C040000 		.4byte	0x40c
+ 881 03be C8030000 		.4byte	0x3c8
+ 882 03c2 0C       		.uleb128 0xc
+ 883 03c3 01       		.uleb128 0x1
+ 884 03c4 50       		.byte	0x50
+ 885 03c5 01       		.uleb128 0x1
+ 886 03c6 30       		.byte	0x30
+ 887 03c7 00       		.byte	0
+ 888 03c8 0B       		.uleb128 0xb
+ 889 03c9 1C000000 		.4byte	.LVL39
+ 890 03cd 2D040000 		.4byte	0x42d
+ 891 03d1 DB030000 		.4byte	0x3db
+ 892 03d5 0C       		.uleb128 0xc
+ 893 03d6 01       		.uleb128 0x1
+ 894 03d7 50       		.byte	0x50
+ 895 03d8 01       		.uleb128 0x1
+ 896 03d9 30       		.byte	0x30
+ 897 03da 00       		.byte	0
+ 898 03db 0B       		.uleb128 0xb
+ 899 03dc 22000000 		.4byte	.LVL40
+ 900 03e0 A6040000 		.4byte	0x4a6
+ 901 03e4 F2030000 		.4byte	0x3f2
+ 902 03e8 0C       		.uleb128 0xc
+ 903 03e9 01       		.uleb128 0x1
+ 904 03ea 50       		.byte	0x50
+ 905 03eb 05       		.uleb128 0x5
+ 906 03ec 03       		.byte	0x3
+ 907 03ed 20000000 		.4byte	.LC4
+ 908 03f1 00       		.byte	0
+ 909 03f2 0F       		.uleb128 0xf
+ 910 03f3 74000000 		.4byte	.LVL56
+ 911 03f7 A6040000 		.4byte	0x4a6
+ 912 03fb 00       		.byte	0
+ 913 03fc 15       		.uleb128 0x15
+ 914 03fd A5000000 		.4byte	0xa5
+ 915 0401 0C040000 		.4byte	0x40c
+ 916 0405 16       		.uleb128 0x16
+ 917 0406 B3000000 		.4byte	0xb3
+ 918 040a 3F       		.byte	0x3f
+ 919 040b 00       		.byte	0
+ 920 040c 17       		.uleb128 0x17
+ 921 040d D9010000 		.4byte	.LASF25
+ 922 0411 D9010000 		.4byte	.LASF25
+ 923 0415 04       		.byte	0x4
+ 924 0416 33       		.byte	0x33
+ 925 0417 17       		.uleb128 0x17
+ 926 0418 E2000000 		.4byte	.LASF26
+ 927 041c E2000000 		.4byte	.LASF26
+ 928 0420 05       		.byte	0x5
+ 929 0421 ED       		.byte	0xed
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 20
+
+
+ 930 0422 17       		.uleb128 0x17
+ 931 0423 69000000 		.4byte	.LASF27
+ 932 0427 69000000 		.4byte	.LASF27
+ 933 042b 06       		.byte	0x6
+ 934 042c 33       		.byte	0x33
+ 935 042d 17       		.uleb128 0x17
+ 936 042e 25000000 		.4byte	.LASF28
+ 937 0432 25000000 		.4byte	.LASF28
+ 938 0436 07       		.byte	0x7
+ 939 0437 33       		.byte	0x33
+ 940 0438 17       		.uleb128 0x17
+ 941 0439 20010000 		.4byte	.LASF29
+ 942 043d 20010000 		.4byte	.LASF29
+ 943 0441 08       		.byte	0x8
+ 944 0442 32       		.byte	0x32
+ 945 0443 17       		.uleb128 0x17
+ 946 0444 0A020000 		.4byte	.LASF30
+ 947 0448 0A020000 		.4byte	.LASF30
+ 948 044c 09       		.byte	0x9
+ 949 044d 32       		.byte	0x32
+ 950 044e 17       		.uleb128 0x17
+ 951 044f 30000000 		.4byte	.LASF31
+ 952 0453 30000000 		.4byte	.LASF31
+ 953 0457 0A       		.byte	0xa
+ 954 0458 32       		.byte	0x32
+ 955 0459 17       		.uleb128 0x17
+ 956 045a 92020000 		.4byte	.LASF32
+ 957 045e 92020000 		.4byte	.LASF32
+ 958 0462 0B       		.byte	0xb
+ 959 0463 32       		.byte	0x32
+ 960 0464 17       		.uleb128 0x17
+ 961 0465 EF010000 		.4byte	.LASF33
+ 962 0469 EF010000 		.4byte	.LASF33
+ 963 046d 0C       		.byte	0xc
+ 964 046e 32       		.byte	0x32
+ 965 046f 17       		.uleb128 0x17
+ 966 0470 1D000000 		.4byte	.LASF34
+ 967 0474 1D000000 		.4byte	.LASF34
+ 968 0478 0D       		.byte	0xd
+ 969 0479 32       		.byte	0x32
+ 970 047a 17       		.uleb128 0x17
+ 971 047b DA000000 		.4byte	.LASF35
+ 972 047f DA000000 		.4byte	.LASF35
+ 973 0483 0E       		.byte	0xe
+ 974 0484 32       		.byte	0x32
+ 975 0485 17       		.uleb128 0x17
+ 976 0486 18010000 		.4byte	.LASF36
+ 977 048a 18010000 		.4byte	.LASF36
+ 978 048e 0F       		.byte	0xf
+ 979 048f 32       		.byte	0x32
+ 980 0490 17       		.uleb128 0x17
+ 981 0491 8A020000 		.4byte	.LASF37
+ 982 0495 8A020000 		.4byte	.LASF37
+ 983 0499 05       		.byte	0x5
+ 984 049a EC       		.byte	0xec
+ 985 049b 17       		.uleb128 0x17
+ 986 049c 82020000 		.4byte	.LASF38
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 21
+
+
+ 987 04a0 82020000 		.4byte	.LASF38
+ 988 04a4 10       		.byte	0x10
+ 989 04a5 E7       		.byte	0xe7
+ 990 04a6 18       		.uleb128 0x18
+ 991 04a7 38000000 		.4byte	.LASF39
+ 992 04ab 38000000 		.4byte	.LASF39
+ 993 04af 11       		.byte	0x11
+ 994 04b0 2A03     		.2byte	0x32a
+ 995 04b2 17       		.uleb128 0x17
+ 996 04b3 A3000000 		.4byte	.LASF40
+ 997 04b7 A3000000 		.4byte	.LASF40
+ 998 04bb 12       		.byte	0x12
+ 999 04bc 72       		.byte	0x72
+ 1000 04bd 00       		.byte	0
+ 1001              		.section	.debug_abbrev,"",%progbits
+ 1002              	.Ldebug_abbrev0:
+ 1003 0000 01       		.uleb128 0x1
+ 1004 0001 11       		.uleb128 0x11
+ 1005 0002 01       		.byte	0x1
+ 1006 0003 25       		.uleb128 0x25
+ 1007 0004 0E       		.uleb128 0xe
+ 1008 0005 13       		.uleb128 0x13
+ 1009 0006 0B       		.uleb128 0xb
+ 1010 0007 03       		.uleb128 0x3
+ 1011 0008 0E       		.uleb128 0xe
+ 1012 0009 1B       		.uleb128 0x1b
+ 1013 000a 0E       		.uleb128 0xe
+ 1014 000b 55       		.uleb128 0x55
+ 1015 000c 17       		.uleb128 0x17
+ 1016 000d 11       		.uleb128 0x11
+ 1017 000e 01       		.uleb128 0x1
+ 1018 000f 10       		.uleb128 0x10
+ 1019 0010 17       		.uleb128 0x17
+ 1020 0011 00       		.byte	0
+ 1021 0012 00       		.byte	0
+ 1022 0013 02       		.uleb128 0x2
+ 1023 0014 24       		.uleb128 0x24
+ 1024 0015 00       		.byte	0
+ 1025 0016 0B       		.uleb128 0xb
+ 1026 0017 0B       		.uleb128 0xb
+ 1027 0018 3E       		.uleb128 0x3e
+ 1028 0019 0B       		.uleb128 0xb
+ 1029 001a 03       		.uleb128 0x3
+ 1030 001b 0E       		.uleb128 0xe
+ 1031 001c 00       		.byte	0
+ 1032 001d 00       		.byte	0
+ 1033 001e 03       		.uleb128 0x3
+ 1034 001f 16       		.uleb128 0x16
+ 1035 0020 00       		.byte	0
+ 1036 0021 03       		.uleb128 0x3
+ 1037 0022 0E       		.uleb128 0xe
+ 1038 0023 3A       		.uleb128 0x3a
+ 1039 0024 0B       		.uleb128 0xb
+ 1040 0025 3B       		.uleb128 0x3b
+ 1041 0026 0B       		.uleb128 0xb
+ 1042 0027 49       		.uleb128 0x49
+ 1043 0028 13       		.uleb128 0x13
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 22
+
+
+ 1044 0029 00       		.byte	0
+ 1045 002a 00       		.byte	0
+ 1046 002b 04       		.uleb128 0x4
+ 1047 002c 24       		.uleb128 0x24
+ 1048 002d 00       		.byte	0
+ 1049 002e 0B       		.uleb128 0xb
+ 1050 002f 0B       		.uleb128 0xb
+ 1051 0030 3E       		.uleb128 0x3e
+ 1052 0031 0B       		.uleb128 0xb
+ 1053 0032 03       		.uleb128 0x3
+ 1054 0033 08       		.uleb128 0x8
+ 1055 0034 00       		.byte	0
+ 1056 0035 00       		.byte	0
+ 1057 0036 05       		.uleb128 0x5
+ 1058 0037 2E       		.uleb128 0x2e
+ 1059 0038 00       		.byte	0
+ 1060 0039 03       		.uleb128 0x3
+ 1061 003a 0E       		.uleb128 0xe
+ 1062 003b 3A       		.uleb128 0x3a
+ 1063 003c 0B       		.uleb128 0xb
+ 1064 003d 3B       		.uleb128 0x3b
+ 1065 003e 0B       		.uleb128 0xb
+ 1066 003f 27       		.uleb128 0x27
+ 1067 0040 19       		.uleb128 0x19
+ 1068 0041 20       		.uleb128 0x20
+ 1069 0042 0B       		.uleb128 0xb
+ 1070 0043 00       		.byte	0
+ 1071 0044 00       		.byte	0
+ 1072 0045 06       		.uleb128 0x6
+ 1073 0046 2E       		.uleb128 0x2e
+ 1074 0047 01       		.byte	0x1
+ 1075 0048 03       		.uleb128 0x3
+ 1076 0049 0E       		.uleb128 0xe
+ 1077 004a 3A       		.uleb128 0x3a
+ 1078 004b 0B       		.uleb128 0xb
+ 1079 004c 3B       		.uleb128 0x3b
+ 1080 004d 0B       		.uleb128 0xb
+ 1081 004e 27       		.uleb128 0x27
+ 1082 004f 19       		.uleb128 0x19
+ 1083 0050 11       		.uleb128 0x11
+ 1084 0051 01       		.uleb128 0x1
+ 1085 0052 12       		.uleb128 0x12
+ 1086 0053 06       		.uleb128 0x6
+ 1087 0054 40       		.uleb128 0x40
+ 1088 0055 18       		.uleb128 0x18
+ 1089 0056 9742     		.uleb128 0x2117
+ 1090 0058 19       		.uleb128 0x19
+ 1091 0059 01       		.uleb128 0x1
+ 1092 005a 13       		.uleb128 0x13
+ 1093 005b 00       		.byte	0
+ 1094 005c 00       		.byte	0
+ 1095 005d 07       		.uleb128 0x7
+ 1096 005e 05       		.uleb128 0x5
+ 1097 005f 00       		.byte	0
+ 1098 0060 03       		.uleb128 0x3
+ 1099 0061 0E       		.uleb128 0xe
+ 1100 0062 3A       		.uleb128 0x3a
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 23
+
+
+ 1101 0063 0B       		.uleb128 0xb
+ 1102 0064 3B       		.uleb128 0x3b
+ 1103 0065 0B       		.uleb128 0xb
+ 1104 0066 49       		.uleb128 0x49
+ 1105 0067 13       		.uleb128 0x13
+ 1106 0068 02       		.uleb128 0x2
+ 1107 0069 17       		.uleb128 0x17
+ 1108 006a 00       		.byte	0
+ 1109 006b 00       		.byte	0
+ 1110 006c 08       		.uleb128 0x8
+ 1111 006d 0B       		.uleb128 0xb
+ 1112 006e 01       		.byte	0x1
+ 1113 006f 11       		.uleb128 0x11
+ 1114 0070 01       		.uleb128 0x1
+ 1115 0071 12       		.uleb128 0x12
+ 1116 0072 06       		.uleb128 0x6
+ 1117 0073 00       		.byte	0
+ 1118 0074 00       		.byte	0
+ 1119 0075 09       		.uleb128 0x9
+ 1120 0076 34       		.uleb128 0x34
+ 1121 0077 00       		.byte	0
+ 1122 0078 03       		.uleb128 0x3
+ 1123 0079 08       		.uleb128 0x8
+ 1124 007a 3A       		.uleb128 0x3a
+ 1125 007b 0B       		.uleb128 0xb
+ 1126 007c 3B       		.uleb128 0x3b
+ 1127 007d 0B       		.uleb128 0xb
+ 1128 007e 49       		.uleb128 0x49
+ 1129 007f 13       		.uleb128 0x13
+ 1130 0080 02       		.uleb128 0x2
+ 1131 0081 17       		.uleb128 0x17
+ 1132 0082 00       		.byte	0
+ 1133 0083 00       		.byte	0
+ 1134 0084 0A       		.uleb128 0xa
+ 1135 0085 1D       		.uleb128 0x1d
+ 1136 0086 01       		.byte	0x1
+ 1137 0087 31       		.uleb128 0x31
+ 1138 0088 13       		.uleb128 0x13
+ 1139 0089 11       		.uleb128 0x11
+ 1140 008a 01       		.uleb128 0x1
+ 1141 008b 12       		.uleb128 0x12
+ 1142 008c 06       		.uleb128 0x6
+ 1143 008d 58       		.uleb128 0x58
+ 1144 008e 0B       		.uleb128 0xb
+ 1145 008f 59       		.uleb128 0x59
+ 1146 0090 0B       		.uleb128 0xb
+ 1147 0091 01       		.uleb128 0x1
+ 1148 0092 13       		.uleb128 0x13
+ 1149 0093 00       		.byte	0
+ 1150 0094 00       		.byte	0
+ 1151 0095 0B       		.uleb128 0xb
+ 1152 0096 898201   		.uleb128 0x4109
+ 1153 0099 01       		.byte	0x1
+ 1154 009a 11       		.uleb128 0x11
+ 1155 009b 01       		.uleb128 0x1
+ 1156 009c 31       		.uleb128 0x31
+ 1157 009d 13       		.uleb128 0x13
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 24
+
+
+ 1158 009e 01       		.uleb128 0x1
+ 1159 009f 13       		.uleb128 0x13
+ 1160 00a0 00       		.byte	0
+ 1161 00a1 00       		.byte	0
+ 1162 00a2 0C       		.uleb128 0xc
+ 1163 00a3 8A8201   		.uleb128 0x410a
+ 1164 00a6 00       		.byte	0
+ 1165 00a7 02       		.uleb128 0x2
+ 1166 00a8 18       		.uleb128 0x18
+ 1167 00a9 9142     		.uleb128 0x2111
+ 1168 00ab 18       		.uleb128 0x18
+ 1169 00ac 00       		.byte	0
+ 1170 00ad 00       		.byte	0
+ 1171 00ae 0D       		.uleb128 0xd
+ 1172 00af 898201   		.uleb128 0x4109
+ 1173 00b2 01       		.byte	0x1
+ 1174 00b3 11       		.uleb128 0x11
+ 1175 00b4 01       		.uleb128 0x1
+ 1176 00b5 31       		.uleb128 0x31
+ 1177 00b6 13       		.uleb128 0x13
+ 1178 00b7 00       		.byte	0
+ 1179 00b8 00       		.byte	0
+ 1180 00b9 0E       		.uleb128 0xe
+ 1181 00ba 1D       		.uleb128 0x1d
+ 1182 00bb 01       		.byte	0x1
+ 1183 00bc 31       		.uleb128 0x31
+ 1184 00bd 13       		.uleb128 0x13
+ 1185 00be 11       		.uleb128 0x11
+ 1186 00bf 01       		.uleb128 0x1
+ 1187 00c0 12       		.uleb128 0x12
+ 1188 00c1 06       		.uleb128 0x6
+ 1189 00c2 58       		.uleb128 0x58
+ 1190 00c3 0B       		.uleb128 0xb
+ 1191 00c4 59       		.uleb128 0x59
+ 1192 00c5 0B       		.uleb128 0xb
+ 1193 00c6 00       		.byte	0
+ 1194 00c7 00       		.byte	0
+ 1195 00c8 0F       		.uleb128 0xf
+ 1196 00c9 898201   		.uleb128 0x4109
+ 1197 00cc 00       		.byte	0
+ 1198 00cd 11       		.uleb128 0x11
+ 1199 00ce 01       		.uleb128 0x1
+ 1200 00cf 31       		.uleb128 0x31
+ 1201 00d0 13       		.uleb128 0x13
+ 1202 00d1 00       		.byte	0
+ 1203 00d2 00       		.byte	0
+ 1204 00d3 10       		.uleb128 0x10
+ 1205 00d4 2E       		.uleb128 0x2e
+ 1206 00d5 01       		.byte	0x1
+ 1207 00d6 03       		.uleb128 0x3
+ 1208 00d7 0E       		.uleb128 0xe
+ 1209 00d8 3A       		.uleb128 0x3a
+ 1210 00d9 0B       		.uleb128 0xb
+ 1211 00da 3B       		.uleb128 0x3b
+ 1212 00db 0B       		.uleb128 0xb
+ 1213 00dc 27       		.uleb128 0x27
+ 1214 00dd 19       		.uleb128 0x19
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 25
+
+
+ 1215 00de 49       		.uleb128 0x49
+ 1216 00df 13       		.uleb128 0x13
+ 1217 00e0 11       		.uleb128 0x11
+ 1218 00e1 01       		.uleb128 0x1
+ 1219 00e2 12       		.uleb128 0x12
+ 1220 00e3 06       		.uleb128 0x6
+ 1221 00e4 40       		.uleb128 0x40
+ 1222 00e5 18       		.uleb128 0x18
+ 1223 00e6 9742     		.uleb128 0x2117
+ 1224 00e8 19       		.uleb128 0x19
+ 1225 00e9 01       		.uleb128 0x1
+ 1226 00ea 13       		.uleb128 0x13
+ 1227 00eb 00       		.byte	0
+ 1228 00ec 00       		.byte	0
+ 1229 00ed 11       		.uleb128 0x11
+ 1230 00ee 2E       		.uleb128 0x2e
+ 1231 00ef 01       		.byte	0x1
+ 1232 00f0 3F       		.uleb128 0x3f
+ 1233 00f1 19       		.uleb128 0x19
+ 1234 00f2 03       		.uleb128 0x3
+ 1235 00f3 0E       		.uleb128 0xe
+ 1236 00f4 3A       		.uleb128 0x3a
+ 1237 00f5 0B       		.uleb128 0xb
+ 1238 00f6 3B       		.uleb128 0x3b
+ 1239 00f7 0B       		.uleb128 0xb
+ 1240 00f8 27       		.uleb128 0x27
+ 1241 00f9 19       		.uleb128 0x19
+ 1242 00fa 49       		.uleb128 0x49
+ 1243 00fb 13       		.uleb128 0x13
+ 1244 00fc 8701     		.uleb128 0x87
+ 1245 00fe 19       		.uleb128 0x19
+ 1246 00ff 11       		.uleb128 0x11
+ 1247 0100 01       		.uleb128 0x1
+ 1248 0101 12       		.uleb128 0x12
+ 1249 0102 06       		.uleb128 0x6
+ 1250 0103 40       		.uleb128 0x40
+ 1251 0104 18       		.uleb128 0x18
+ 1252 0105 9742     		.uleb128 0x2117
+ 1253 0107 19       		.uleb128 0x19
+ 1254 0108 01       		.uleb128 0x1
+ 1255 0109 13       		.uleb128 0x13
+ 1256 010a 00       		.byte	0
+ 1257 010b 00       		.byte	0
+ 1258 010c 12       		.uleb128 0x12
+ 1259 010d 34       		.uleb128 0x34
+ 1260 010e 00       		.byte	0
+ 1261 010f 03       		.uleb128 0x3
+ 1262 0110 08       		.uleb128 0x8
+ 1263 0111 3A       		.uleb128 0x3a
+ 1264 0112 0B       		.uleb128 0xb
+ 1265 0113 3B       		.uleb128 0x3b
+ 1266 0114 0B       		.uleb128 0xb
+ 1267 0115 49       		.uleb128 0x49
+ 1268 0116 13       		.uleb128 0x13
+ 1269 0117 02       		.uleb128 0x2
+ 1270 0118 18       		.uleb128 0x18
+ 1271 0119 00       		.byte	0
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 26
+
+
+ 1272 011a 00       		.byte	0
+ 1273 011b 13       		.uleb128 0x13
+ 1274 011c 34       		.uleb128 0x34
+ 1275 011d 00       		.byte	0
+ 1276 011e 03       		.uleb128 0x3
+ 1277 011f 0E       		.uleb128 0xe
+ 1278 0120 3A       		.uleb128 0x3a
+ 1279 0121 0B       		.uleb128 0xb
+ 1280 0122 3B       		.uleb128 0x3b
+ 1281 0123 0B       		.uleb128 0xb
+ 1282 0124 49       		.uleb128 0x49
+ 1283 0125 13       		.uleb128 0x13
+ 1284 0126 02       		.uleb128 0x2
+ 1285 0127 17       		.uleb128 0x17
+ 1286 0128 00       		.byte	0
+ 1287 0129 00       		.byte	0
+ 1288 012a 14       		.uleb128 0x14
+ 1289 012b 0B       		.uleb128 0xb
+ 1290 012c 01       		.byte	0x1
+ 1291 012d 55       		.uleb128 0x55
+ 1292 012e 17       		.uleb128 0x17
+ 1293 012f 01       		.uleb128 0x1
+ 1294 0130 13       		.uleb128 0x13
+ 1295 0131 00       		.byte	0
+ 1296 0132 00       		.byte	0
+ 1297 0133 15       		.uleb128 0x15
+ 1298 0134 01       		.uleb128 0x1
+ 1299 0135 01       		.byte	0x1
+ 1300 0136 49       		.uleb128 0x49
+ 1301 0137 13       		.uleb128 0x13
+ 1302 0138 01       		.uleb128 0x1
+ 1303 0139 13       		.uleb128 0x13
+ 1304 013a 00       		.byte	0
+ 1305 013b 00       		.byte	0
+ 1306 013c 16       		.uleb128 0x16
+ 1307 013d 21       		.uleb128 0x21
+ 1308 013e 00       		.byte	0
+ 1309 013f 49       		.uleb128 0x49
+ 1310 0140 13       		.uleb128 0x13
+ 1311 0141 2F       		.uleb128 0x2f
+ 1312 0142 0B       		.uleb128 0xb
+ 1313 0143 00       		.byte	0
+ 1314 0144 00       		.byte	0
+ 1315 0145 17       		.uleb128 0x17
+ 1316 0146 2E       		.uleb128 0x2e
+ 1317 0147 00       		.byte	0
+ 1318 0148 3F       		.uleb128 0x3f
+ 1319 0149 19       		.uleb128 0x19
+ 1320 014a 3C       		.uleb128 0x3c
+ 1321 014b 19       		.uleb128 0x19
+ 1322 014c 6E       		.uleb128 0x6e
+ 1323 014d 0E       		.uleb128 0xe
+ 1324 014e 03       		.uleb128 0x3
+ 1325 014f 0E       		.uleb128 0xe
+ 1326 0150 3A       		.uleb128 0x3a
+ 1327 0151 0B       		.uleb128 0xb
+ 1328 0152 3B       		.uleb128 0x3b
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 27
+
+
+ 1329 0153 0B       		.uleb128 0xb
+ 1330 0154 00       		.byte	0
+ 1331 0155 00       		.byte	0
+ 1332 0156 18       		.uleb128 0x18
+ 1333 0157 2E       		.uleb128 0x2e
+ 1334 0158 00       		.byte	0
+ 1335 0159 3F       		.uleb128 0x3f
+ 1336 015a 19       		.uleb128 0x19
+ 1337 015b 3C       		.uleb128 0x3c
+ 1338 015c 19       		.uleb128 0x19
+ 1339 015d 6E       		.uleb128 0x6e
+ 1340 015e 0E       		.uleb128 0xe
+ 1341 015f 03       		.uleb128 0x3
+ 1342 0160 0E       		.uleb128 0xe
+ 1343 0161 3A       		.uleb128 0x3a
+ 1344 0162 0B       		.uleb128 0xb
+ 1345 0163 3B       		.uleb128 0x3b
+ 1346 0164 05       		.uleb128 0x5
+ 1347 0165 00       		.byte	0
+ 1348 0166 00       		.byte	0
+ 1349 0167 00       		.byte	0
+ 1350              		.section	.debug_loc,"",%progbits
+ 1351              	.Ldebug_loc0:
+ 1352              	.LLST0:
+ 1353 0000 00000000 		.4byte	.LVL0
+ 1354 0004 08000000 		.4byte	.LVL2
+ 1355 0008 0100     		.2byte	0x1
+ 1356 000a 50       		.byte	0x50
+ 1357 000b 08000000 		.4byte	.LVL2
+ 1358 000f 3A000000 		.4byte	.LFE38
+ 1359 0013 0400     		.2byte	0x4
+ 1360 0015 F3       		.byte	0xf3
+ 1361 0016 01       		.uleb128 0x1
+ 1362 0017 50       		.byte	0x50
+ 1363 0018 9F       		.byte	0x9f
+ 1364 0019 00000000 		.4byte	0
+ 1365 001d 00000000 		.4byte	0
+ 1366              	.LLST1:
+ 1367 0021 04000000 		.4byte	.LVL1
+ 1368 0025 08000000 		.4byte	.LVL2
+ 1369 0029 0200     		.2byte	0x2
+ 1370 002b 37       		.byte	0x37
+ 1371 002c 9F       		.byte	0x9f
+ 1372 002d 08000000 		.4byte	.LVL2
+ 1373 0031 38000000 		.4byte	.LVL10
+ 1374 0035 0100     		.2byte	0x1
+ 1375 0037 54       		.byte	0x54
+ 1376 0038 00000000 		.4byte	0
+ 1377 003c 00000000 		.4byte	0
+ 1378              	.LLST2:
+ 1379 0040 00000000 		.4byte	.LVL15
+ 1380 0044 05000000 		.4byte	.LVL16-1
+ 1381 0048 0100     		.2byte	0x1
+ 1382 004a 50       		.byte	0x50
+ 1383 004b 05000000 		.4byte	.LVL16-1
+ 1384 004f 0C000000 		.4byte	.LFE41
+ 1385 0053 0400     		.2byte	0x4
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 28
+
+
+ 1386 0055 F3       		.byte	0xf3
+ 1387 0056 01       		.uleb128 0x1
+ 1388 0057 50       		.byte	0x50
+ 1389 0058 9F       		.byte	0x9f
+ 1390 0059 00000000 		.4byte	0
+ 1391 005d 00000000 		.4byte	0
+ 1392              	.LLST3:
+ 1393 0061 02000000 		.4byte	.LVL18
+ 1394 0065 08000000 		.4byte	.LVL20
+ 1395 0069 0200     		.2byte	0x2
+ 1396 006b 30       		.byte	0x30
+ 1397 006c 9F       		.byte	0x9f
+ 1398 006d 08000000 		.4byte	.LVL20
+ 1399 0071 16000000 		.4byte	.LVL22
+ 1400 0075 0500     		.2byte	0x5
+ 1401 0077 75       		.byte	0x75
+ 1402 0078 00       		.sleb128 0
+ 1403 0079 31       		.byte	0x31
+ 1404 007a 1A       		.byte	0x1a
+ 1405 007b 9F       		.byte	0x9f
+ 1406 007c 18000000 		.4byte	.LVL23
+ 1407 0080 54000000 		.4byte	.LVL35
+ 1408 0084 0100     		.2byte	0x1
+ 1409 0086 55       		.byte	0x55
+ 1410 0087 54000000 		.4byte	.LVL35
+ 1411 008b 56000000 		.4byte	.LFE40
+ 1412 008f 0100     		.2byte	0x1
+ 1413 0091 50       		.byte	0x50
+ 1414 0092 00000000 		.4byte	0
+ 1415 0096 00000000 		.4byte	0
+ 1416              	.LLST4:
+ 1417 009a 22000000 		.4byte	.LVL40
+ 1418 009e 28000000 		.4byte	.LVL41
+ 1419 00a2 0200     		.2byte	0x2
+ 1420 00a4 30       		.byte	0x30
+ 1421 00a5 9F       		.byte	0x9f
+ 1422 00a6 28000000 		.4byte	.LVL41
+ 1423 00aa 56000000 		.4byte	.LVL51
+ 1424 00ae 0100     		.2byte	0x1
+ 1425 00b0 56       		.byte	0x56
+ 1426 00b1 56000000 		.4byte	.LVL51
+ 1427 00b5 58000000 		.4byte	.LVL52
+ 1428 00b9 0200     		.2byte	0x2
+ 1429 00bb 31       		.byte	0x31
+ 1430 00bc 9F       		.byte	0x9f
+ 1431 00bd 58000000 		.4byte	.LVL52
+ 1432 00c1 8C000000 		.4byte	.LFE42
+ 1433 00c5 0100     		.2byte	0x1
+ 1434 00c7 56       		.byte	0x56
+ 1435 00c8 00000000 		.4byte	0
+ 1436 00cc 00000000 		.4byte	0
+ 1437              	.LLST5:
+ 1438 00d0 22000000 		.4byte	.LVL40
+ 1439 00d4 28000000 		.4byte	.LVL41
+ 1440 00d8 0200     		.2byte	0x2
+ 1441 00da 30       		.byte	0x30
+ 1442 00db 9F       		.byte	0x9f
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 29
+
+
+ 1443 00dc 28000000 		.4byte	.LVL41
+ 1444 00e0 60000000 		.4byte	.LVL54
+ 1445 00e4 0100     		.2byte	0x1
+ 1446 00e6 54       		.byte	0x54
+ 1447 00e7 62000000 		.4byte	.LVL55
+ 1448 00eb 8C000000 		.4byte	.LFE42
+ 1449 00ef 0100     		.2byte	0x1
+ 1450 00f1 54       		.byte	0x54
+ 1451 00f2 00000000 		.4byte	0
+ 1452 00f6 00000000 		.4byte	0
+ 1453              	.LLST6:
+ 1454 00fa 2A000000 		.4byte	.LVL42
+ 1455 00fe 62000000 		.4byte	.LVL55
+ 1456 0102 0100     		.2byte	0x1
+ 1457 0104 55       		.byte	0x55
+ 1458 0105 00000000 		.4byte	0
+ 1459 0109 00000000 		.4byte	0
+ 1460              	.LLST7:
+ 1461 010d 3C000000 		.4byte	.LVL46
+ 1462 0111 46000000 		.4byte	.LVL47
+ 1463 0115 0100     		.2byte	0x1
+ 1464 0117 50       		.byte	0x50
+ 1465 0118 4C000000 		.4byte	.LVL49
+ 1466 011c 52000000 		.4byte	.LVL50
+ 1467 0120 0100     		.2byte	0x1
+ 1468 0122 50       		.byte	0x50
+ 1469 0123 00000000 		.4byte	0
+ 1470 0127 00000000 		.4byte	0
+ 1471              		.section	.debug_aranges,"",%progbits
+ 1472 0000 3C000000 		.4byte	0x3c
+ 1473 0004 0200     		.2byte	0x2
+ 1474 0006 00000000 		.4byte	.Ldebug_info0
+ 1475 000a 04       		.byte	0x4
+ 1476 000b 00       		.byte	0
+ 1477 000c 0000     		.2byte	0
+ 1478 000e 0000     		.2byte	0
+ 1479 0010 00000000 		.4byte	.LFB38
+ 1480 0014 3A000000 		.4byte	.LFE38-.LFB38
+ 1481 0018 00000000 		.4byte	.LFB39
+ 1482 001c 1C000000 		.4byte	.LFE39-.LFB39
+ 1483 0020 00000000 		.4byte	.LFB41
+ 1484 0024 0C000000 		.4byte	.LFE41-.LFB41
+ 1485 0028 00000000 		.4byte	.LFB40
+ 1486 002c 56000000 		.4byte	.LFE40-.LFB40
+ 1487 0030 00000000 		.4byte	.LFB42
+ 1488 0034 8C000000 		.4byte	.LFE42-.LFB42
+ 1489 0038 00000000 		.4byte	0
+ 1490 003c 00000000 		.4byte	0
+ 1491              		.section	.debug_ranges,"",%progbits
+ 1492              	.Ldebug_ranges0:
+ 1493 0000 22000000 		.4byte	.LBB12
+ 1494 0004 24000000 		.4byte	.LBE12
+ 1495 0008 26000000 		.4byte	.LBB14
+ 1496 000c 66000000 		.4byte	.LBE14
+ 1497 0010 00000000 		.4byte	0
+ 1498 0014 00000000 		.4byte	0
+ 1499 0018 00000000 		.4byte	.LFB38
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 30
+
+
+ 1500 001c 3A000000 		.4byte	.LFE38
+ 1501 0020 00000000 		.4byte	.LFB39
+ 1502 0024 1C000000 		.4byte	.LFE39
+ 1503 0028 00000000 		.4byte	.LFB41
+ 1504 002c 0C000000 		.4byte	.LFE41
+ 1505 0030 00000000 		.4byte	.LFB40
+ 1506 0034 56000000 		.4byte	.LFE40
+ 1507 0038 00000000 		.4byte	.LFB42
+ 1508 003c 8C000000 		.4byte	.LFE42
+ 1509 0040 00000000 		.4byte	0
+ 1510 0044 00000000 		.4byte	0
+ 1511              		.section	.debug_line,"",%progbits
+ 1512              	.Ldebug_line0:
+ 1513 0000 F1020000 		.section	.debug_str,"MS",%progbits,1
+ 1513      02002A02 
+ 1513      00000201 
+ 1513      FB0E0D00 
+ 1513      01010101 
+ 1514              	.LASF44:
+ 1515 0000 72656164 		.ascii	"read_q\000"
+ 1515      5F7100
+ 1516              	.LASF3:
+ 1517 0007 5F5F7569 		.ascii	"__uint8_t\000"
+ 1517      6E74385F 
+ 1517      7400
+ 1518              	.LASF18:
+ 1519 0011 70756C73 		.ascii	"pulse_SRCLK\000"
+ 1519      655F5352 
+ 1519      434C4B00 
+ 1520              	.LASF34:
+ 1521 001d 51665F52 		.ascii	"Qf_Read\000"
+ 1521      65616400 
+ 1522              	.LASF28:
+ 1523 0025 52434C4B 		.ascii	"RCLK_Write\000"
+ 1523      5F577269 
+ 1523      746500
+ 1524              	.LASF31:
+ 1525 0030 51635F52 		.ascii	"Qc_Read\000"
+ 1525      65616400 
+ 1526              	.LASF39:
+ 1527 0038 55415254 		.ascii	"UART_UartPutString\000"
+ 1527      5F556172 
+ 1527      74507574 
+ 1527      53747269 
+ 1527      6E6700
+ 1528              	.LASF13:
+ 1529 004b 666C6F61 		.ascii	"float\000"
+ 1529      7400
+ 1530              	.LASF23:
+ 1531 0051 64617461 		.ascii	"data\000"
+ 1531      00
+ 1532              	.LASF24:
+ 1533 0056 6661696C 		.ascii	"fail\000"
+ 1533      00
+ 1534              	.LASF1:
+ 1535 005b 756E7369 		.ascii	"unsigned char\000"
+ 1535      676E6564 
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 31
+
+
+ 1535      20636861 
+ 1535      7200
+ 1536              	.LASF27:
+ 1537 0069 5345525F 		.ascii	"SER_Write\000"
+ 1537      57726974 
+ 1537      6500
+ 1538              	.LASF22:
+ 1539 0073 77726974 		.ascii	"write_byte\000"
+ 1539      655F6279 
+ 1539      746500
+ 1540              	.LASF7:
+ 1541 007e 6C6F6E67 		.ascii	"long unsigned int\000"
+ 1541      20756E73 
+ 1541      69676E65 
+ 1541      6420696E 
+ 1541      7400
+ 1542              	.LASF5:
+ 1543 0090 73686F72 		.ascii	"short unsigned int\000"
+ 1543      7420756E 
+ 1543      7369676E 
+ 1543      65642069 
+ 1543      6E7400
+ 1544              	.LASF40:
+ 1545 00a3 55415254 		.ascii	"UART_Start\000"
+ 1545      5F537461 
+ 1545      727400
+ 1546              	.LASF19:
+ 1547 00ae 70756C73 		.ascii	"pulse_RCLK\000"
+ 1547      655F5243 
+ 1547      4C4B00
+ 1548              	.LASF4:
+ 1549 00b9 5F5F7569 		.ascii	"__uint16_t\000"
+ 1549      6E743136 
+ 1549      5F7400
+ 1550              	.LASF14:
+ 1551 00c4 646F7562 		.ascii	"double\000"
+ 1551      6C6500
+ 1552              	.LASF21:
+ 1553 00cb 6C617463 		.ascii	"latch_out\000"
+ 1553      685F6F75 
+ 1553      7400
+ 1554              	.LASF45:
+ 1555 00d5 6D61696E 		.ascii	"main\000"
+ 1555      00
+ 1556              	.LASF35:
+ 1557 00da 51675F52 		.ascii	"Qg_Read\000"
+ 1557      65616400 
+ 1558              	.LASF26:
+ 1559 00e2 43794465 		.ascii	"CyDelayUs\000"
+ 1559      6C617955 
+ 1559      7300
+ 1560              	.LASF10:
+ 1561 00ec 756E7369 		.ascii	"unsigned int\000"
+ 1561      676E6564 
+ 1561      20696E74 
+ 1561      00
+ 1562              	.LASF9:
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 32
+
+
+ 1563 00f9 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 1563      206C6F6E 
+ 1563      6720756E 
+ 1563      7369676E 
+ 1563      65642069 
+ 1564              	.LASF11:
+ 1565 0110 75696E74 		.ascii	"uint8_t\000"
+ 1565      385F7400 
+ 1566              	.LASF36:
+ 1567 0118 51685F52 		.ascii	"Qh_Read\000"
+ 1567      65616400 
+ 1568              	.LASF29:
+ 1569 0120 51615F52 		.ascii	"Qa_Read\000"
+ 1569      65616400 
+ 1570              	.LASF41:
+ 1571 0128 474E5520 		.ascii	"GNU C11 5.4.1 20160609 (release) [ARM/embedded-5-br"
+ 1571      43313120 
+ 1571      352E342E 
+ 1571      31203230 
+ 1571      31363036 
+ 1572 015b 616E6368 		.ascii	"anch revision 237715] -mcpu=cortex-m0 -mthumb -g -O"
+ 1572      20726576 
+ 1572      6973696F 
+ 1572      6E203233 
+ 1572      37373135 
+ 1573 018e 67202D66 		.ascii	"g -ffunction-sections -ffat-lto-objects\000"
+ 1573      66756E63 
+ 1573      74696F6E 
+ 1573      2D736563 
+ 1573      74696F6E 
+ 1574              	.LASF17:
+ 1575 01b6 73697A65 		.ascii	"sizetype\000"
+ 1575      74797065 
+ 1575      00
+ 1576              	.LASF8:
+ 1577 01bf 6C6F6E67 		.ascii	"long long int\000"
+ 1577      206C6F6E 
+ 1577      6720696E 
+ 1577      7400
+ 1578              	.LASF42:
+ 1579 01cd 6D61696E 		.ascii	"main.c\000"
+ 1579      2E6300
+ 1580              	.LASF15:
+ 1581 01d4 63686172 		.ascii	"char\000"
+ 1581      00
+ 1582              	.LASF25:
+ 1583 01d9 5352434C 		.ascii	"SRCLK_Write\000"
+ 1583      4B5F5772 
+ 1583      69746500 
+ 1584              	.LASF20:
+ 1585 01e5 73686966 		.ascii	"shift_out\000"
+ 1585      745F6F75 
+ 1585      7400
+ 1586              	.LASF33:
+ 1587 01ef 51655F52 		.ascii	"Qe_Read\000"
+ 1587      65616400 
+ 1588              	.LASF2:
+ARM GAS  C:\Users\marki\AppData\Local\Temp\cc4LY5CP.s 			page 33
+
+
+ 1589 01f7 73686F72 		.ascii	"short int\000"
+ 1589      7420696E 
+ 1589      7400
+ 1590              	.LASF12:
+ 1591 0201 75696E74 		.ascii	"uint16_t\000"
+ 1591      31365F74 
+ 1591      00
+ 1592              	.LASF30:
+ 1593 020a 51625F52 		.ascii	"Qb_Read\000"
+ 1593      65616400 
+ 1594              	.LASF6:
+ 1595 0212 6C6F6E67 		.ascii	"long int\000"
+ 1595      20696E74 
+ 1595      00
+ 1596              	.LASF16:
+ 1597 021b 6C6F6E67 		.ascii	"long double\000"
+ 1597      20646F75 
+ 1597      626C6500 
+ 1598              	.LASF0:
+ 1599 0227 7369676E 		.ascii	"signed char\000"
+ 1599      65642063 
+ 1599      68617200 
+ 1600              	.LASF43:
+ 1601 0233 433A5C55 		.ascii	"C:\\Users\\marki\\Documents\\PSoC Creator\\POK_Fina"
+ 1601      73657273 
+ 1601      5C6D6172 
+ 1601      6B695C44 
+ 1601      6F63756D 
+ 1602 0261 6C5C534E 		.ascii	"l\\SN74HC595_Shift_Register.cydsn\000"
+ 1602      37344843 
+ 1602      3539355F 
+ 1602      53686966 
+ 1602      745F5265 
+ 1603              	.LASF38:
+ 1604 0282 73707269 		.ascii	"sprintf\000"
+ 1604      6E746600 
+ 1605              	.LASF37:
+ 1606 028a 43794465 		.ascii	"CyDelay\000"
+ 1606      6C617900 
+ 1607              	.LASF32:
+ 1608 0292 51645F52 		.ascii	"Qd_Read\000"
+ 1608      65616400 
+ 1609              		.ident	"GCC: (GNU Tools for ARM Embedded Processors) 5.4.1 20160609 (release) [ARM/embedded-5-bran

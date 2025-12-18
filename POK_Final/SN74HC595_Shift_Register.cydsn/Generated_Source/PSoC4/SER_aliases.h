@@ -1,0 +1,42 @@
+/*******************************************************************************
+* File Name: SER.h  
+* Version 2.20
+*
+* Description:
+*  This file contains the Alias definitions for Per-Pin APIs in cypins.h. 
+*  Information on using these APIs can be found in the System Reference Guide.
+*
+* Note:
+*
+********************************************************************************
+* Copyright 2008-2015, Cypress Semiconductor Corporation.  All rights reserved.
+* You may use this file only in accordance with the license, terms, conditions, 
+* disclaimers, and limitations in the end user license agreement accompanying 
+* the software package with which this file was provided.
+*******************************************************************************/
+
+#if !defined(CY_PINS_SER_ALIASES_H) /* Pins SER_ALIASES_H */
+#define CY_PINS_SER_ALIASES_H
+
+#include "cytypes.h"
+#include "cyfitter.h"
+#include "cypins.h"
+
+
+/***************************************
+*              Constants        
+***************************************/
+#define SER_0			(SER__0__PC)
+#define SER_0_PS		(SER__0__PS)
+#define SER_0_PC		(SER__0__PC)
+#define SER_0_DR		(SER__0__DR)
+#define SER_0_SHIFT	(SER__0__SHIFT)
+#define SER_0_INTR	((uint16)((uint16)0x0003u << (SER__0__SHIFT*2u)))
+
+#define SER_INTR_ALL	 ((uint16)(SER_0_INTR))
+
+
+#endif /* End Pins SER_ALIASES_H */
+
+
+/* [] END OF FILE */

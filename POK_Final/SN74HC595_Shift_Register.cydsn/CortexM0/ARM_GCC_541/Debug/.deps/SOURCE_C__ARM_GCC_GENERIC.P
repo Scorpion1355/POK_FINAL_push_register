@@ -1,0 +1,102 @@
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/CortexM0/ARM_GCC_541/Debug/main.o : C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/CyDMA.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/CyFlash.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/CyLFClk.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/CyLib.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qa.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qa_aliases.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qb.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qb_aliases.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qc.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qc_aliases.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qd.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qd_aliases.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qe.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qe_aliases.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qf.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qf_aliases.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qg.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qg_aliases.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qh.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qh_aliases.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/RCLK.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/RCLK_aliases.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/SER.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/SER_aliases.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/SRCLK.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/SRCLK_aliases.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/UART.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/UART_BOOT.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/UART_PINS.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/UART_PVT.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/UART_SCBCLK.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/UART_SPI_UART.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/UART_SPI_UART_PVT.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/UART_tx.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/UART_tx_aliases.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cmsis_armcc.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cmsis_compiler.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cmsis_gcc.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/core_cm0.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/core_cm0_psoc4.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cyPm.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cy_em_eeprom.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cydevice_trm.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cydisabledsheets.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cyfitter.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cyfitter_cfg.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cypins.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cytypes.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/project.h C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/main.c 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/CyDMA.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/CyFlash.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/CyLFClk.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/CyLib.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qa.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qa_aliases.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qb.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qb_aliases.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qc.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qc_aliases.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qd.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qd_aliases.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qe.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qe_aliases.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qf.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qf_aliases.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qg.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qg_aliases.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qh.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/Qh_aliases.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/RCLK.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/RCLK_aliases.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/SER.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/SER_aliases.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/SRCLK.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/SRCLK_aliases.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/UART.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/UART_BOOT.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/UART_PINS.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/UART_PVT.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/UART_SCBCLK.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/UART_SPI_UART.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/UART_SPI_UART_PVT.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/UART_tx.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/UART_tx_aliases.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cmsis_armcc.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cmsis_compiler.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cmsis_gcc.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/core_cm0.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/core_cm0_psoc4.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cyPm.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cy_em_eeprom.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cydevice_trm.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cydisabledsheets.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cyfitter.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cyfitter_cfg.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cypins.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/cytypes.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/Generated_Source/PSoC4/project.h : 
+
+C:/Users/marki/Documents/PSoC\ Creator/POK_Final/SN74HC595_Shift_Register.cydsn/main.c : 
+

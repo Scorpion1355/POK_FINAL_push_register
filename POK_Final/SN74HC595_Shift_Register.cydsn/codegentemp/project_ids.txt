@@ -1,0 +1,6 @@
+C:\Users\marki\Documents\PSoC Creator\POK_Final\SN74HC595_Shift_Register.cydsn\SN74HC595_Shift_Register.cyprj|51aa757d-de9d-477a-b0db-69b9eaf22ade
+C:\Program Files (x86)\Cypress\PSoC Creator\4.4\PSoC Creator\psoc\content\default\CyAnnotationLibrary\CyAnnotationLibrary.cylib\CyAnnotationLibrary.cyprj|c9eae79c-2bda-43ca-a353-50feb7df7ae7
+C:\Users\marki\Documents\PSoC Creator\4.4\Downloads ( 4.4).cylib\Downloads ( 4.4).cyprj|afc1d262-1b4a-404a-8bd9-f8ea25d35597
+C:\Program Files (x86)\Cypress\PSoC Creator\4.4\PSoC Creator\psoc\content\cycomponentlibraryupdates\CyComponentLibraryUpdates.cylib\CyComponentLibraryUpdates.cyprj|93de333b-39c1-409b-ba78-1dcda073b528
+C:\Program Files (x86)\Cypress\PSoC Creator\4.4\PSoC Creator\psoc\content\cycomponentlibrary\CyComponentLibrary.cylib\CyComponentLibrary.cyprj|33d48d69-813f-48e2-9659-66719c3b324f
+C:\Program Files (x86)\Cypress\PSoC Creator\4.4\PSoC Creator\psoc\content\cyprimitives\CyPrimitives.cylib\CyPrimitives.cyprj|c71cda56-78f1-47ab-a5df-f23d37de053a
